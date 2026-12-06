@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg-page: #f8fafc;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-subtle: #e2e8f0;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+
+  --color-border-subtle: #cbd5e1;
+  --color-border-strong: #64748b;
+
+  --color-brand-accent: #0f4c81;
+  --color-brand-accent-text: #ffffff;
+
+  --color-safe-soft: #ecfdf5;
+  --color-safe-text: #065f46;
+  --color-safe-border: #059669;
+  --color-safe-accent: #047857;
+
+  --color-warn-soft: #fffbeb;
+  --color-warn-text: #78350f;
+  --color-warn-border: #b45309;
+  --color-warn-accent: #b45309;
+
+  --color-high-soft: #fff7ed;
+  --color-high-text: #7c2d12;
+  --color-high-border: #c2410c;
+  --color-high-accent: #c2410c;
+
+  --color-danger-soft: #fef2f2;
+  --color-danger-text: #7f1d1d;
+  --color-danger-border: #b91c1c;
+  --color-danger-accent: #b91c1c;
+
+  --color-focus-ring: #0b57d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-page: #0b1120;
+    --color-surface-elevated: #111827;
+    --color-surface-muted: #1e293b;
+    --color-surface-subtle: #334155;
+
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #94a3b8;
+
+    --color-border-subtle: #334155;
+    --color-border-strong: #64748b;
+
+    --color-brand-accent: #60a5fa;
+    --color-brand-accent-text: #0b1120;
+
+    --color-safe-soft: #052e16;
+    --color-safe-text: #a7f3d0;
+    --color-safe-border: #34d399;
+    --color-safe-accent: #10b981;
+
+    --color-warn-soft: #2a1803;
+    --color-warn-text: #fde68a;
+    --color-warn-border: #f59e0b;
+    --color-warn-accent: #f59e0b;
+
+    --color-high-soft: #2b1106;
+    --color-high-text: #fed7aa;
+    --color-high-border: #fb923c;
+    --color-high-accent: #f97316;
+
+    --color-danger-soft: #2d0b0d;
+    --color-danger-text: #fecaca;
+    --color-danger-border: #f87171;
+    --color-danger-accent: #ef4444;
+
+    --color-focus-ring: #93c5fd;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-bg-page: light-dark(#f8fafc, #0b1120);
+    --color-surface-elevated: light-dark(#ffffff, #111827);
+    --color-surface-muted: light-dark(#f1f5f9, #1e293b);
+    --color-surface-subtle: light-dark(#e2e8f0, #334155);
+
+    --color-text-primary: light-dark(#0f172a, #f8fafc);
+    --color-text-secondary: light-dark(#334155, #cbd5e1);
+    --color-text-muted: light-dark(#475569, #94a3b8);
+
+    --color-border-subtle: light-dark(#cbd5e1, #334155);
+    --color-border-strong: light-dark(#64748b, #64748b);
+
+    --color-brand-accent: light-dark(#0f4c81, #60a5fa);
+    --color-brand-accent-text: light-dark(#ffffff, #0b1120);
+
+    --color-safe-soft: light-dark(#ecfdf5, #052e16);
+    --color-safe-text: light-dark(#065f46, #a7f3d0);
+    --color-safe-border: light-dark(#059669, #34d399);
+    --color-safe-accent: light-dark(#047857, #10b981);
+
+    --color-warn-soft: light-dark(#fffbeb, #2a1803);
+    --color-warn-text: light-dark(#78350f, #fde68a);
+    --color-warn-border: light-dark(#b45309, #f59e0b);
+    --color-warn-accent: light-dark(#b45309, #f59e0b);
+
+    --color-high-soft: light-dark(#fff7ed, #2b1106);
+    --color-high-text: light-dark(#7c2d12, #fed7aa);
+    --color-high-border: light-dark(#c2410c, #fb923c);
+    --color-high-accent: light-dark(#c2410c, #f97316);
+
+    --color-danger-soft: light-dark(#fef2f2, #2d0b0d);
+    --color-danger-text: light-dark(#7f1d1d, #fecaca);
+    --color-danger-border: light-dark(#b91c1c, #f87171);
+    --color-danger-accent: light-dark(#b91c1c, #ef4444);
+
+    --color-focus-ring: light-dark(#0b57d0, #93c5fd);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg-page: var(--color-bg-page);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-brand-accent: var(--color-brand-accent);
+  --color-brand-accent-text: var(--color-brand-accent-text);
+  --color-safe-soft: var(--color-safe-soft);
+  --color-safe-text: var(--color-safe-text);
+  --color-safe-border: var(--color-safe-border);
+  --color-safe-accent: var(--color-safe-accent);
+  --color-warn-soft: var(--color-warn-soft);
+  --color-warn-text: var(--color-warn-text);
+  --color-warn-border: var(--color-warn-border);
+  --color-warn-accent: var(--color-warn-accent);
+  --color-high-soft: var(--color-high-soft);
+  --color-high-text: var(--color-high-text);
+  --color-high-border: var(--color-high-border);
+  --color-high-accent: var(--color-high-accent);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-text: var(--color-danger-text);
+  --color-danger-border: var(--color-danger-border);
+  --color-danger-accent: var(--color-danger-accent);
+  --color-focus-ring: var(--color-focus-ring);
+}
+
+html {
+  accent-color: var(--color-brand-accent);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  border-radius: 0.5rem;
+  background-color: var(--color-brand-accent);
+  color: var(--color-brand-accent-text);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  mark {
+    border: 2px solid Highlight;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}
