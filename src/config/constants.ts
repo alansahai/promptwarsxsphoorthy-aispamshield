@@ -26,14 +26,14 @@ export const CACHE_MAX_ENTRIES = 100;
 
 /**
  * Default Gemini model used when GEMINI_MODEL is unset.
- * Verified live against the Gemini API; override via GEMINI_MODEL env var.
+ * Uses thinkingBudget: 0 for low-latency serverless responses; override via GEMINI_MODEL env var.
  */
-export const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 
 /**
  * Secondary Gemini model used if the primary model fails, configurable via GEMINI_FALLBACK_MODEL.
  */
-export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.8-flash";
 
 export const VERDICT_THRESHOLDS = {
   SAFE_MAX: 24,

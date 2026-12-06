@@ -35,7 +35,7 @@
 > - Gives clear recovery steps and India cyber-fraud reporting links (Helpline 1930, cybercrime.gov.in, sancharsaathi.gov.in)
 > - Privacy-first by design: zero database, zero accounts, zero user-content logging
 >
-> Live App: [INSERT LIVE VERCEL URL]
-> GitHub Repo: [INSERT GITHUB REPO URL]
+> Live App: https://ai-scam-shield-hazel.vercel.app
+> GitHub Repo: https://github.com/alansahai/promptwarsxsphoorthy-aispamshield
 >
 > #PromptWars #Hack2Skill #AI #CyberSecurity #DigitalSafety #NextJS #GeminiAPI

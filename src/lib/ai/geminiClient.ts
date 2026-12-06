@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel, type ThinkingConfig } from "@google/genai";
 import {
   AI_MAX_RETRIES,
   AI_TIMEOUT_MS,
@@ -65,9 +65,20 @@ function parseAndValidateOutput(rawText: string | undefined): GeminiAnalysisOutp
   }
 }
 
+function buildThinkingConfig(model: string): ThinkingConfig | undefined {
+  if (model.startsWith("gemini-3")) {
+    return { thinkingLevel: ThinkingLevel.LOW };
+  }
+  if (model.includes("2.5")) {
+    return { thinkingBudget: 0 };
+  }
+  return undefined;
+}
+
 async function callWithTimeout(params: ModelAttemptParams): Promise<{ text?: string }> {
   const controller = new AbortController();
   const timeoutHandle = setTimeout(() => controller.abort(), params.timeoutMs);
+  const thinkingConfig = buildThinkingConfig(params.model);
 
   try {
     const timeoutPromise = new Promise<never>((_, reject) => {
@@ -81,6 +92,7 @@ async function callWithTimeout(params: ModelAttemptParams): Promise<{ text?: str
         responseMimeType: "application/json",
         responseSchema: GEMINI_RESPONSE_SCHEMA,
         abortSignal: controller.signal,
+        ...(thinkingConfig ? { thinkingConfig } : {}),
       },
     });
     return await Promise.race([apiPromise, timeoutPromise]);

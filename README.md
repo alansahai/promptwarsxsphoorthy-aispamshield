@@ -52,11 +52,11 @@ flowchart LR
 
 ## Environment Variables
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `GEMINI_API_KEY` | Recommended | `""` | Google Gemini API key from Google AI Studio. Server-side only. |
-| `GEMINI_MODEL` | Optional | `gemini-3.8-flash` | Primary Gemini model ID (verified live against Gemini API). |
-| `GEMINI_FALLBACK_MODEL` | Optional | `gemini-2.5-flash` | Secondary Gemini model tried automatically if `GEMINI_MODEL` fails. |
+| Variable                | Required    | Default            | Description                                                         |
+| ----------------------- | ----------- | ------------------ | ------------------------------------------------------------------- |
+| `GEMINI_API_KEY`        | Recommended | `""`               | Google Gemini API key from Google AI Studio. Server-side only.      |
+| `GEMINI_MODEL`          | Optional    | `gemini-2.5-flash` | Primary Gemini model ID (verified live against Gemini API).         |
+| `GEMINI_FALLBACK_MODEL` | Optional    | `gemini-3.8-flash` | Secondary Gemini model tried automatically if `GEMINI_MODEL` fails. |
 
 ## Verification & Testing
 
@@ -71,7 +71,7 @@ npm run build         # Production Next.js build
 
 ## Design Decisions
 
-- **Model Default (`gemini-3.8-flash`) + Fallback (`gemini-2.5-flash`)**: Verified `gemini-3.8-flash` live with structured JSON output; if `GEMINI_MODEL` is overridden or fails, `analyzeWithGemini` falls back to `GEMINI_FALLBACK_MODEL` (default `gemini-2.5-flash`) before degrading to `Rules only (AI unavailable)`.
+- **Model Default (`gemini-2.5-flash`) + Fallback (`gemini-3.8-flash`)**: Verified `gemini-2.5-flash` live with `thinkingBudget: 0` for fast structured JSON output in serverless deployments; if `GEMINI_MODEL` is overridden or fails, `analyzeWithGemini` falls back to `GEMINI_FALLBACK_MODEL` (default `gemini-3.8-flash`) before degrading to `Rules only (AI unavailable)`.
 - **Zero-Fetch URL Inspection**: URLs are never fetched or resolved server-side to eliminate SSRF and malware exposure; analysis relies on Punycode/Unicode homograph checks, IP-host detection, Damerau-Levenshtein brand typosquatting, `@` userinfo tricks, shortener detection, and suspicious TLD/path rules.
 - **Anti-False-Positive Calibration**: Defensive OTP advice (e.g., _"Do NOT share this OTP with anyone"_) is explicitly distinguished from credential-solicitation patterns so legitimate bank alerts stay `Safe`.
 - **Accessibility & Performance**: Semantic landmarks, keyboard arrow-key tablist navigation, `light-dark()` + `prefers-color-scheme` + manual theme toggle, `aria-live="polite"` announcements with focus moved to the result heading, lazy-loaded screenshot uploader, Server Component Learn section, zero external font requests, and verified Lighthouse scores (Mobile & Desktop: Performance 100, Accessibility 100, Best Practices 96, SEO 100; Dark-mode Accessibility 100).

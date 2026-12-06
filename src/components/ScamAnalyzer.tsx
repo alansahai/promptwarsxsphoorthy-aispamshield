@@ -140,9 +140,23 @@ export function ScamAnalyzer(): React.JSX.Element {
           aria-labelledby="checker-heading"
           className="rounded-2xl border border-border-subtle bg-surface-elevated p-5 shadow-sm sm:p-7"
         >
-          <CheckerHeader language={form.language} isLoading={isLoading} onLanguageChange={form.setLanguage} />
-          <InputTabs activeTab={form.activeTab} tabRefs={form.tabRefs} onSelect={form.switchTab} onKeyDown={form.handleTabKeyDown} />
-          <form onSubmit={(e) => void form.handleSubmit(e)} aria-busy={isLoading} className="mt-5 space-y-5" noValidate>
+          <CheckerHeader
+            language={form.language}
+            isLoading={isLoading}
+            onLanguageChange={form.setLanguage}
+          />
+          <InputTabs
+            activeTab={form.activeTab}
+            tabRefs={form.tabRefs}
+            onSelect={form.switchTab}
+            onKeyDown={form.handleTabKeyDown}
+          />
+          <form
+            onSubmit={(e) => void form.handleSubmit(e)}
+            aria-busy={isLoading}
+            className="mt-5 space-y-5"
+            noValidate
+          >
             <AnalyzerTabPanels form={form} isLoading={isLoading} />
             <ActionBar isLoading={isLoading} onClear={form.handleClear} />
             <SampleButtons disabled={isLoading} onSelect={form.handleSampleSelect} />

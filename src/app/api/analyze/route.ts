@@ -14,6 +14,7 @@ import { hashCacheKey, LruTtlCache } from "@/lib/security/lruCache";
 import { apiRateLimiter, type SlidingWindowRateLimiter } from "@/lib/security/rateLimiter";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 export const analysisCache = new LruTtlCache<AnalysisResult>();
 
@@ -70,7 +71,10 @@ async function readBoundedJson(
 ): Promise<{ ok: true; data: unknown } | { ok: false; response: NextResponse }> {
   const rawText = await request.text();
   if (Buffer.byteLength(rawText, "utf8") > MAX_REQUEST_BODY_BYTES) {
-    return { ok: false, response: errorResponse("Request body exceeds the 6 MB maximum size.", 413) };
+    return {
+      ok: false,
+      response: errorResponse("Request body exceeds the 6 MB maximum size.", 413),
+    };
   }
   try {
     return { ok: true, data: JSON.parse(rawText) as unknown };
@@ -141,11 +145,9 @@ export async function handleAnalyzeRequest(
   const rateLimiter = deps.rateLimiter ?? apiRateLimiter;
   const decision = rateLimiter.consume(extractClientIp(request.headers));
   if (!decision.allowed) {
-    return errorResponse(
-      "Too many analysis requests. Please wait a moment and try again.",
-      429,
-      { "Retry-After": String(decision.retryAfterSeconds) },
-    );
+    return errorResponse("Too many analysis requests. Please wait a moment and try again.", 429, {
+      "Retry-After": String(decision.retryAfterSeconds),
+    });
   }
 
   const parsed = await parseAndValidateRequest(request);

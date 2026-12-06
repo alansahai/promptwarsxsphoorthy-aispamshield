@@ -29,7 +29,7 @@ AI Scam Shield is stateless, requires no database, and deploys cleanly to Vercel
    - Expand **Environment Variables** and add:
      - **Name:** `GEMINI_API_KEY`
      - **Value:** `<your Google AI Studio API key>`
-   - _(Optional)_ Add `GEMINI_MODEL` (default `gemini-3.8-flash`) and `GEMINI_FALLBACK_MODEL` (default `gemini-2.5-flash`).
+   - _(Optional)_ Add `GEMINI_MODEL` (default `gemini-2.5-flash`) and `GEMINI_FALLBACK_MODEL` (default `gemini-3.8-flash`).
 
 4. **Deploy**
    - Click **Deploy**. Vercel runs `npm run build` and publishes your app to `https://<your-project>.vercel.app`.

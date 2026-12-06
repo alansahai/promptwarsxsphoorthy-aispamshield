@@ -100,7 +100,12 @@ export function runLocalHeuristics(request: AnalysisRequest): AnalysisResult {
     riskScore: evaluated.score,
     verdict,
     scamType: evaluated.scamType,
-    summary: buildSummary(verdict, evaluated.redFlags.length, evaluated.isImageOnly, request.language),
+    summary: buildSummary(
+      verdict,
+      evaluated.redFlags.length,
+      evaluated.isImageOnly,
+      request.language,
+    ),
     redFlags: evaluated.redFlags,
     ...guidance,
     confidence: evaluated.redFlags.length >= 2 ? "medium" : "low",

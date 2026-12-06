@@ -101,7 +101,8 @@ function ScreenshotDropZone(props: {
   onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onRemove: () => void;
 }): React.JSX.Element {
-  const { fileInputId, describedBy, hasError, disabled, isReading, selectedImage, fileInputRef } = props;
+  const { fileInputId, describedBy, hasError, disabled, isReading, selectedImage, fileInputRef } =
+    props;
   return (
     <div className="mt-2.5 flex flex-col gap-3 rounded-xl border-2 border-dashed border-border-strong bg-surface-muted p-4">
       <input
@@ -117,7 +118,9 @@ function ScreenshotDropZone(props: {
         className="block w-full min-h-[44px] cursor-pointer text-sm text-text-primary file:mr-4 file:min-h-[40px] file:cursor-pointer file:rounded-lg file:border file:border-border-strong file:bg-surface-elevated file:px-3.5 file:py-2 file:text-sm file:font-semibold file:text-text-primary hover:file:bg-surface-subtle focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       />
       {isReading ? <p className="text-sm text-text-secondary">Preparing screenshot...</p> : null}
-      {selectedImage ? <ImagePreviewCard image={selectedImage} disabled={disabled} onRemove={props.onRemove} /> : null}
+      {selectedImage ? (
+        <ImagePreviewCard image={selectedImage} disabled={disabled} onRemove={props.onRemove} />
+      ) : null}
     </div>
   );
 }
@@ -126,7 +129,11 @@ function useFileSelection(
   selectedImage: SelectedImageData | null,
   onImageChange: (image: SelectedImageData | null, validationError: string | null) => void,
   fileInputRef: React.RefObject<HTMLInputElement | null>,
-): { isReading: boolean; onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => Promise<void>; onRemove: () => void } {
+): {
+  isReading: boolean;
+  onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => Promise<void>;
+  onRemove: () => void;
+} {
   const [isReading, setIsReading] = useState(false);
 
   useEffect(() => {
@@ -162,7 +169,13 @@ function useFileSelection(
   return { isReading, onFileChange, onRemove };
 }
 
-function UploadLabelHeader({ fileInputId, hintId }: { fileInputId: string; hintId: string }): React.JSX.Element {
+function UploadLabelHeader({
+  fileInputId,
+  hintId,
+}: {
+  fileInputId: string;
+  hintId: string;
+}): React.JSX.Element {
   return (
     <>
       <label htmlFor={fileInputId} className="block text-sm font-semibold text-text-primary">
@@ -185,7 +198,11 @@ export function ImageUploadPanel(props: ImageUploadPanelProps): React.JSX.Elemen
   const hintId = useId();
   const errorId = useId();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const { isReading, onFileChange, onRemove } = useFileSelection(selectedImage, onImageChange, fileInputRef);
+  const { isReading, onFileChange, onRemove } = useFileSelection(
+    selectedImage,
+    onImageChange,
+    fileInputRef,
+  );
 
   return (
     <div className="space-y-4">
@@ -202,9 +219,17 @@ export function ImageUploadPanel(props: ImageUploadPanelProps): React.JSX.Elemen
           onFileChange={(e) => void onFileChange(e)}
           onRemove={onRemove}
         />
-        {error ? <p id={errorId} role="alert" className="mt-2 text-sm font-medium text-danger-text">{error}</p> : null}
+        {error ? (
+          <p id={errorId} role="alert" className="mt-2 text-sm font-medium text-danger-text">
+            {error}
+          </p>
+        ) : null}
       </div>
-      <ScreenshotContextField contextText={contextText} disabled={disabled} onChange={onContextTextChange} />
+      <ScreenshotContextField
+        contextText={contextText}
+        disabled={disabled}
+        onChange={onContextTextChange}
+      />
     </div>
   );
 }

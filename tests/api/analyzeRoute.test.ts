@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { GET as analyzeGet, handleAnalyzeRequest, OPTIONS as analyzeOptions } from "@/app/api/analyze/route";
+import {
+  GET as analyzeGet,
+  handleAnalyzeRequest,
+  OPTIONS as analyzeOptions,
+} from "@/app/api/analyze/route";
 import { MAX_REQUEST_BODY_BYTES, MAX_TEXT_LENGTH } from "@/config/constants";
 import { analyzeWithGemini, type GeminiClientLike } from "@/lib/ai/geminiClient";
 import { runLocalHeuristics } from "@/lib/heuristics/engine";
@@ -101,14 +105,12 @@ describe("POST /api/analyze route handler", () => {
   });
 
   it("falls back from a failing primary model to GEMINI_FALLBACK_MODEL", async () => {
-    const generateContent = vi
-      .fn()
-      .mockImplementation(async ({ model }: { model: string }) => {
-        if (model === "bad-model") {
-          throw new Error("Model not found");
-        }
-        return { text: VALID_AI_JSON };
-      });
+    const generateContent = vi.fn().mockImplementation(async ({ model }: { model: string }) => {
+      if (model === "bad-model") {
+        throw new Error("Model not found");
+      }
+      return { text: VALID_AI_JSON };
+    });
 
     const res = await handleAnalyzeRequest(
       makeJsonRequest({
